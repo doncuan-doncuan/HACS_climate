@@ -1,0 +1,136 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Climate IR Dashboard",
+        "description": "Set up room-by-room climate monitoring and IR AC control. You'll configure rooms one at a time. Sensors, IR devices, and auto-off settings can all be changed later without reconfiguring.",
+        "data": {}
+      },
+      "add_room": {
+        "title": "Add a Room",
+        "data": {
+          "name": "Room name",
+          "color": "Colour"
+        }
+      },
+      "room_sensors": {
+        "title": "Sensors — {room}",
+        "description": "Assign sensors to this room. All fields are optional — leave blank to skip.",
+        "data": {
+          "temperature_sensor": "Temperature sensor",
+          "humidity_sensor": "Humidity sensor",
+          "presence_sensor": "Presence / occupancy sensor",
+          "ac_state_entity": "AC state entity (climate.x or leave blank to auto-create)"
+        }
+      },
+      "room_ir": {
+        "title": "IR Device — {room}",
+        "description": "Configure the IR blaster for this room, if any.",
+        "data": {
+          "ir_type": "IR device type",
+          "ir_device": "ESPHome device name or Broadlink entity (e.g. esphome.living_room_ir)"
+        }
+      },
+      "room_auto_off": {
+        "title": "Auto-off — {room}",
+        "description": "Automatically turn off the AC when the room is unoccupied.",
+        "data": {
+          "auto_off_enabled": "Enable auto-off",
+          "auto_off_delay_minutes": "Turn off after (minutes)"
+        }
+      },
+      "another_room": {
+        "title": "Room Added",
+        "description": "{count} room(s) configured so far.",
+        "data": {
+          "add_another": "Add another room"
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Room name cannot be empty."
+    },
+    "abort": {
+      "already_configured": "Climate IR Dashboard is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Manage Rooms",
+        "menu_options": {
+          "add_room": "Add a new room",
+          "remove_room": "Remove a room"
+        }
+      },
+      "add_room": {
+        "title": "Add Room",
+        "data": {
+          "name": "Room name",
+          "color": "Colour"
+        }
+      },
+      "edit_room_menu": {
+        "title": "Edit — {room}",
+        "menu_options": {
+          "rename_room": "Rename / recolour",
+          "sensors_menu": "Change sensors",
+          "ir_menu": "Change IR device",
+          "auto_off_menu": "Auto-off settings"
+        }
+      },
+      "rename_room": {
+        "title": "Rename — {room}",
+        "data": {
+          "name": "Room name",
+          "color": "Colour"
+        }
+      },
+      "sensors_menu": {
+        "title": "Sensors — {room}",
+        "description": "Change individual sensor assignments. Fields left blank will unassign that sensor.",
+        "data": {
+          "temperature_sensor": "Temperature sensor",
+          "humidity_sensor": "Humidity sensor",
+          "presence_sensor": "Presence / occupancy sensor",
+          "ac_state_entity": "AC state entity"
+        }
+      },
+      "ir_menu": {
+        "title": "IR Device — {room}",
+        "description": "Change or remove the IR blaster. Selecting 'none' will remove the IR helper entity and any related automations.",
+        "data": {
+          "ir_type": "IR device type",
+          "ir_device": "Device name or entity"
+        }
+      },
+      "auto_off_menu": {
+        "title": "Auto-off — {room}",
+        "data": {
+          "auto_off_enabled": "Enable auto-off",
+          "auto_off_delay_minutes": "Turn off after (minutes)"
+        }
+      },
+      "remove_room": {
+        "title": "Remove a Room",
+        "description": "This will remove the room's helpers and automations.",
+        "data": {
+          "room_id": "Select room to remove"
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Room name cannot be empty.",
+      "no_presence_sensor": "No presence sensor assigned to this room. Assign one under 'Change sensors' first."
+    }
+  },
+  "selector": {
+    "ir_type": {
+      "options": {
+        "esphome": "ESPHome",
+        "broadlink": "Broadlink",
+        "none": "None"
+      }
+    }
+  }
+}
